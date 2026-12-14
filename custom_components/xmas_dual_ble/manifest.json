@@ -1,0 +1,23 @@
+{
+  "domain": "xmas_dual_ble",
+  "name": "Dual-colour Christmas lights (BLE)",
+  "bluetooth": [
+    {
+      "local_name": "IOTBT*",
+      "manufacturer_id": 23040
+    }
+  ],
+  "codeowners": [
+    "@MrNomNom"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "bluetooth"
+  ],
+  "documentation": "https://github.com/MrNomNom/ha-gloam-icicle-ble",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/MrNomNom/ha-gloam-icicle-ble/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}
