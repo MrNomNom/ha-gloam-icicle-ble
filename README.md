@@ -5,9 +5,9 @@ show up as `IOTBT…` (product ID `0x49`, sold with the Surplife app).
 
 Each string gets:
 
-- a **light** with on/off, brightness, the C1↔C2 mix as a colour-temperature slider
-  (warm end = C1 bulbs, cool end = C2 bulbs) and the 16 built-in modes as effects
-- an **Effect speed** number (0–100)
+- a **light** with on/off, brightness and the 16 built-in modes as effects
+- a **button for each mode** (C1 Steady on, C2 Breath, …) on the device page
+- **Speed Slow / Normal / Fast** buttons for the effect speed
 
 Home Assistant connects only to send a command and lets go after 30 s, so the vendor
 app can still connect. State changes made elsewhere are read from the light's

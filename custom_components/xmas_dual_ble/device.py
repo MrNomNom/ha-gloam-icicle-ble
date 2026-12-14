@@ -28,7 +28,6 @@ class XmasLight:
         self.effect: str | None = None
         self.speed = 50  # 0-100
         self.brightness = 100  # 0-100; not reported by the light, so the last value sent
-        self.mix = 50  # 0 = C1 .. 100 = C2; not reported either
         self._client: BleakClientWithServiceCache | None = None
         self._lock = asyncio.Lock()
         self._seq = 0
@@ -54,11 +53,9 @@ class XmasLight:
         self.speed = state.get("speed", self.speed)
         self._notify()
 
-    async def turn_on(self, brightness: int | None = None, mix: int | None = None, effect: str | None = None) -> None:
+    async def turn_on(self, brightness: int | None = None, effect: str | None = None) -> None:
         if brightness is not None:
             self.brightness = brightness
-        if mix is not None:
-            self.mix, self.effect = mix, None
         if effect is not None:
             self.effect = effect
         if not self.is_on:
@@ -66,7 +63,7 @@ class XmasLight:
         if self.effect in protocol.EFFECTS:
             await self._send(protocol.effect(protocol.EFFECTS[self.effect], self.speed, self.brightness))
         else:
-            await self._send(protocol.static(self.mix, self.brightness))
+            await self._send(protocol.static(50, self.brightness))  # set in the app: keep a steady light
         self.is_on = True
         self._notify()
 

@@ -9,7 +9,7 @@ from homeassistant.core import HomeAssistant
 from .device import XmasLight
 
 DOMAIN = "xmas_dual_ble"
-PLATFORMS = [Platform.LIGHT, Platform.NUMBER]
+PLATFORMS = [Platform.BUTTON, Platform.LIGHT]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
