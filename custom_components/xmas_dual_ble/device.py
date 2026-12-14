@@ -91,7 +91,7 @@ class XmasLight:
                         )
                     self._seq = (self._seq + 1) & 0xFF
                     await self._client.write_gatt_char(
-                        protocol.WRITE_UUID, protocol.frame(payload, self._seq, cmd_id), response=False
+                        protocol.WRITE_UUID, protocol.frame(payload, self._seq, cmd_id), response=True
                     )
                     break
                 except BleakError as err:
